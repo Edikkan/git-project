@@ -1,6 +1,6 @@
 """
 Simple Python Application for DevOps Project 1
-Version: 1.2.0
+Version: 1.2.0-release
 """
 import sys
 import random
