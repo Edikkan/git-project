@@ -1,0 +1,19 @@
+{
+  "app": {
+    "name": "DevOps Git Mastery Project",
+    "version": "1.2.0",
+    "debug": true
+  },
+  "logging": {
+    "level": "DEBUG",
+    "format": "detailed"
+  },
+  "features": {
+    "greeting": true,
+    "logging": true,
+    "config": true
+  },
+  "greeting": {
+    "style": "random"
+  }
+}
