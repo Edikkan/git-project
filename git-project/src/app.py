@@ -16,6 +16,16 @@ def get_random_greeting():
     """Return a random greeting from the list"""
     return random.choice(GREETINGS)
 
+def create_greeting(name, app_name, style="standard"):
+    """Create a personalized greeting message based on style"""
+    if style == "random":
+        greeting_word = get_random_greeting()
+        return f"{greeting_word}, {name}! Welcome to {app_name}."
+    elif style == "formal":
+        return f"Greetings, {name}. We welcome you to {app_name}."
+    else:  # standard
+        return f"Hello, {name}! Welcome to {app_name}. We're glad you're here."
+
 def greet(name="World"):
     """Return a greeting message"""
     if not config.get("features.greeting", True):
@@ -24,15 +34,10 @@ def greet(name="World"):
 
     app_logger.debug(f"Generating greeting for {name}")
 
-    greeting_type = config.get("greeting.style", "standard")
+    app_name = config.get('app.name', 'DevOps Project')
+    greeting_style = config.get("greeting.style", "standard")
 
-    if greeting_type == "random":
-        greeting_word = get_random_greeting()
-        message = f"{greeting_word}, {name}! Welcome to {config.get('app.name')}."
-    elif greeting_type == "formal":
-        message = f"Greetings, {name}. We welcome you to {config.get('app.name')}."
-    else:
-        message = f"Hello, {name}! Welcome to {config.get('app.name')}."
+    message = create_greeting(name, app_name, greeting_style)
 
     app_logger.info(f"Greeting generated: {message}")
     return message
